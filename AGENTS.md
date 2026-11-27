@@ -2,7 +2,7 @@
 
 3D mine monitoring and regulatory compliance demo. Frontend only, no backend. Every value is synthetic and labelled so.
 
-Work is committed and pushed to `origin`, which is `abivan100-stack/pitwatch-3d`, the main repository. It is the only remote; the former fork `Raghav2012Code/pitwatch` is not used. Issues and specs live on `abivan100-stack/pitwatch-3d`. Verify the remote and current branch before any push. Historical log entries retain the repository and issue references that were accurate when those changes were made.
+Work is committed and pushed to `origin/main`, which is the fork `Raghav2012Code/pitwatch`; issues and specs live there. The parent `abivan100-stack/pitwatch-3d` is the `upstream` remote: pull its changes with `git fetch upstream` and merge `upstream/main`. The parent's own copy of this file calls itself `origin`, because in its clone it is, so the header here states this checkout's view. Verify the remote and current branch before any push. Historical log entries retain the repository and issue references that were accurate when those changes were made.
 
 ## Working rules
 
@@ -49,6 +49,13 @@ Vite 8, React 19, TypeScript strict, Tailwind v4 (tokens in `@theme` in `src/ind
 ## Update log
 
 Newest first.
+
+### 2026-11-27: the agent notes describe this clone's remotes again
+
+- `git merge --ff-only upstream/main` brought 164 commits in as a fast-forward (`c2ac3b0` to `0201f6c`). There was no conflict to resolve: this `main` held no commits of its own, because everything the fork had sent upstream had already landed there.
+- Upstream's copies of `AGENTS.md` and `docs/agents/issue-tracker.md` were rewritten for its own clone, where the parent is `origin`, it is the only remote, and the fork "is not used". Here it is the reverse: `origin` is `Raghav2012Code/pitwatch`, which is pushed to, and `upstream` is the parent, which is pulled from. Both lines now say so, and the log entry above keeps upstream's wording as it was written.
+- `gh repo set-default` is already `Raghav2012Code/pitwatch`, so issues keep landing on the fork's tracker; no command changed and no remote was added, removed or repointed.
+- No application code changed. `npm run typecheck` passes on the merged tree.
 
 ### 2026-11-21: new pit outlines and a slightly richer palette
 

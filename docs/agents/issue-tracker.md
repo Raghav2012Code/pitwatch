@@ -11,7 +11,7 @@ Issues and specs for this repo live as GitHub issues. Use the `gh` CLI for all o
 - **Apply / remove labels**: `gh issue edit <number> --add-label "..."` / `--remove-label "..."`
 - **Close**: `gh issue close <number> --comment "..."`
 
-One remote: `origin` is `abivan100-stack/pitwatch-3d`, and issues and specs live there. The former fork `Raghav2012Code/pitwatch` is not used. Run `gh repo set-default abivan100-stack/pitwatch-3d` once per clone, and pass `--repo abivan100-stack/pitwatch-3d` on anything that writes, so `gh` never guesses.
+Two remotes: `origin` is the fork `Raghav2012Code/pitwatch`, where this checkout pushes and where issues and specs live; `upstream` is the parent `abivan100-stack/pitwatch-3d`, pulled in with `git fetch upstream`. Run `gh repo set-default Raghav2012Code/pitwatch` once per clone, and pass `--repo Raghav2012Code/pitwatch` on anything that writes, so `gh` never guesses.
 
 ## Pull requests as a triage surface
 
