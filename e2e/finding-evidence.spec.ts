@@ -62,7 +62,7 @@ test('Show on map restores the current terrain, finding layer, and selected evid
   await nav.getByRole('link', { name: 'Overview' }).click()
   await expect(page.locator('li.attention[data-selected]')).toContainText('R2-1')
   const plan = page.getByRole('group', { name: /Plan of the mine from above/ })
-  await expect(plan.getByRole('button', { name: /^R2-1,/ })).toHaveAttribute('aria-pressed', 'true')
+  await expect(plan.getByRole('button', { name: /^R2-1,/ })).toHaveAttribute('data-active', 'true')
 
   // A click lands on the badge: the finding button also holds its outline, whose box centre can be open ground.
   await plan.locator('.plan-pin[data-finding="R1-3"] .plan-pin-hit').click()

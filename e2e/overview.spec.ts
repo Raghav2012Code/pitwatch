@@ -203,7 +203,7 @@ test('each finding outline is a keyboard button; selecting it lights the list ro
   await row.getByRole('button', { name: 'Highlight on plan' }).click()
   await expect(page).toHaveURL(/#\/overview$/)
   await expect(row).toHaveAttribute('data-selected', 'true')
-  await expect(outline).toHaveAttribute('aria-pressed', 'true')
+  await expect(outline).toHaveAttribute('data-active', 'true')
 
   // Hovering another row highlights its outline and badge.
   await page.locator('li.attention').filter({ hasText: 'R2-1' }).hover()

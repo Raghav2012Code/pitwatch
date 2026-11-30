@@ -50,6 +50,19 @@ Vite 8, React 19, TypeScript strict, Tailwind v4 (tokens in `@theme` in `src/ind
 
 Newest first.
 
+
+### 2026-11-30: the six findings from the `c2ac3b0` review
+
+- A five-way review of the 164-commit pull (`c2ac3b0..a6e2985`) produced six defects; all are fixed here. None of them changes a computed figure: the compliance snapshot is untouched.
+- **`STATUS.md` was the worst.** It still said 513 x 513 cells and 200 unit tests while the site is 641 x 641 and the suite is 287 tests in 34 files. It now states the real counts, drops a startup time measured on the old grid, notes that the landing is slider-driven and the map key closed, and says plainly that the full browser suite has not been re-run since 2,560 m.
+- **About listed `Esc` as "Clear selection"**, but Escape calls `clearPicks()`, which never touches the selected finding. The label now reads "Clear the picked point"; Escape itself is unchanged.
+- **`monitorHash` rebuilt the address from `?finding=` alone**, so any other parameter disappeared on the first in-map selection. It now keeps unknown parameters (`monitorHash(id, hash)`); `findingLink` passes an empty hash so a shared link never inherits them. `route.test.ts` covers setting, replacing and removing `finding` beside another parameter.
+- **`leaseShare` divided by the lease area unguarded**, so an empty polygon gave `Infinity` or `NaN`. It now reports 0 when the lease area is not positive and finite, with a unit test for the empty lease.
+- **The apron tint fallback hardcoded `410`** while `PLATEAU_RL` is 422. It is now `PLATEAU_RL - 12`, so the rendered result is byte-identical and the constant cannot drift from the plateau.
+- **Small honesty fixes.** The plan pin no longer claims `aria-pressed` while it navigates; `finding-evidence`, `overview` and `share-link` assert `data-active` instead. A refused clipboard write now says "Copy failed", with the address-bar fallback in its tooltip, instead of silently staying "Copy link". The Overview prints "Survey noise per cell" once. Two test comments no longer claim to describe the shipped 513 x 513 / 2,048 m site.
+- Checks: `npm run verify` passes (287 unit tests in 34 files; typecheck, lint and format check clean). The full browser suite was not run, at the owner's request, so the new `data-active` assertions in three specs are unobserved by a browser run.
+
+
 ### 2026-11-21: new pit outlines and a slightly richer palette
 
 - **Shapes.** At the owner's request the pits look different. `PIT_SEED` is `SEED + 707` (was `+ 101`) and `SATELLITE_SEED` is `SEED + 313` (was `+ 211`). Each was chosen from eight candidates drawn against the lease. The boxes they fill, the depths and the bench geometry are unchanged. The main pit's rim keeps 88.9 m from the lease (72.8 m before), and its east end still meets the encroachment lobe.
