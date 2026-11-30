@@ -19,7 +19,7 @@ test('a shared link opens the map on that finding, and the address follows the s
     .getByRole('button', { name: 'Show on map' })
     .click()
   await expect(selected).toContainText('R1-3')
-  await expect(page).toHaveURL(/#\/monitor\?finding=R1-3$/)
+  await expect(page).toHaveURL(/#\/monitor\?ref=x&finding=R1-3$/)
 })
 
 test('Show on map replaces the current map address instead of adding a history entry', async ({
