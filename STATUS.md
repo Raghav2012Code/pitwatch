@@ -4,7 +4,7 @@ Updated 2026-11-30. See `README.md` for features and `AGENTS.md` for the working
 
 ## Current state
 
-- The fork is synced to the parent at `0201f6c`, which delivered the bug-fix wave (`#53`–`#62`) and the design issues (`#65`–`#107`). No open ticket is tracked in this checkout.
+- The fork is synced to the parent at `0201f6c`, which delivered the bug-fix wave (`#53`–`#62`) and the design issues (`#65`–`#107`). Four tickets stayed open on the tracker (`#38`–`#41`) describing work that was already on `main`; they were verified against the tree and closed on 2026-12-03. No open ticket remains.
 - The app is a landing page (`#/`) and a dashboard (`#/overview`, `#/monitor`, `#/findings`, `#/rules`, `#/uncertainty`, `#/about`), plus Terms, License and Contact pages.
 - The simulated mine has two pits, two waste dumps, a settling pond, a road network and permit zones that follow the workings. The five planted findings are R1-1 (critical), R2-1 (high), R1-2 (medium), R3-1 (medium) and R1-3 (low).
 - The two surveys (641 × 641 cells at 4 m over 2,560 m) build in parallel in two Web Workers. The startup time recorded here was measured on the earlier 2,048 m grid and has not been re-measured since; the baseline worker also paints the decorative ground around the block.
