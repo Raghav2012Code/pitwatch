@@ -50,6 +50,14 @@ Vite 8, React 19, TypeScript strict, Tailwind v4 (tokens in `@theme` in `src/ind
 
 Newest first.
 
+### 2026-12-03: #38–#41 were already on `main`; the browser suite's readiness budget was not
+
+- **The four tickets were fixes, not work.** #39 (`d8b8e15`, PDF explanations wrapped at the size they are drawn), #40 (`30ccd13`, Inspector coordinates and lease distances to the centimetre) and #41 (`6f78101`, the measurement and profile uncertainty labels) all shipped on 2026-11-19 on top of #37's `4f0a9e9`, and the umbrella #38 described them together. Nothing on `main` was missing; the tracker was simply never closed. Four read-only audits, one per ticket, went through every acceptance criterion and reported file:line evidence for each: coordinates `E 300.30 m, N 275.30 m ± 0.10 m` and `Inside, 0.29 m` / `Outside, 0.42 m` / the exact vertex unconfirmed (`keyboard.spec.ts:129-153`); row and footer reading the same `dzSigma` (`InspectorPanel.tsx:226` and `:256`); the profile legend taking `currentSigma` and `baselineSigma` separately (`ProfileChart.tsx:110,113`); the R2-only PDF measured by glyph advances at the drawn size against the 16–194 mm column (`dashboard.spec.ts:240-269`); the findings snapshot and its `9fa38743` hash untouched since `f7c445c`.
+- **One gap the audits found, fixed here.** The measurement footer sat outside the branch that draws the rows, so with A set and B unset, or with one end off the grid ("One end is outside the survey area"), it still quoted "±0.05 m each to give ±0.07 m" with no figures on screen. It now sits inside the branch, and the long-measurement case in `keyboard.spec.ts` asserts that sentence is absent in that state.
+- **Why CI has been red since 2026-11-27.** Both runs since the 2,560 m merge (`a6e2985`, `4e3320d`) failed four browser checks, and every one of them timed out at exactly 60 s at a readiness wait while the page still read "Building the terrain model" — the map key at three widths, the findings panel, and two apron cases. Measured in this checkout: 28.8 s from navigation to the camera group at 1440 px, against roughly 6.5 s recorded for the 2,048 m grid. The budgets had been set for the smaller site. Every readiness wait is now 120 s, the four per-test caps that would have capped them are 180 s, and `playwright.config.ts` carries 120 s with a comment naming the build time. Numbers only: no assertion, selector or spec was otherwise touched.
+- **Still unproven, and left that way.** No committed test draws a PDF continuation page: `paginateBlock` is unit-tested (54 lines on a fresh page, 55 on a continuation) and the drawing loop reuses its constants, but the fixture has no explanation long enough to split. The PDF's subtitle and figures lines are drawn unwrapped; with the shipped Noto Sans they use 146.96 and 162.60 of the 178 mm column, so a much longer operator name would clip without a test failing.
+- **Checks.** `npm run verify` passes (287 unit tests in 34 files; typecheck, lint and format clean). CHECK-SUITE-PLACEHOLDER
+- **Not done.** The three superseded statements in the October log entries (`AGENTS.md`, 2026-10-29: "the PDF cannot split a single finding's paragraph across pages", "fails if any drawn string is outside ASCII", the Inspector's "horizontal position error is not modelled") are left as written, since log entries record the state at their commit; the entries of 2026-11-01 and later supersede them.
 
 ### 2026-11-30: the six findings from the `c2ac3b0` review
 
@@ -61,7 +69,6 @@ Newest first.
 - **The apron tint fallback hardcoded `410`** while `PLATEAU_RL` is 422. It is now `PLATEAU_RL - 12`, so the rendered result is byte-identical and the constant cannot drift from the plateau.
 - **Small honesty fixes.** The plan pin no longer claims `aria-pressed` while it navigates; `finding-evidence`, `overview` and `share-link` assert `data-active` instead. A refused clipboard write now says "Copy failed", with the address-bar fallback in its tooltip, instead of silently staying "Copy link". The Overview prints "Survey noise per cell" once. Two test comments no longer claim to describe the shipped 513 x 513 / 2,048 m site.
 - Checks: `npm run verify` passes (287 unit tests in 34 files; typecheck, lint and format check clean). The full browser suite was not run, at the owner's request, so the new `data-active` assertions in three specs are unobserved by a browser run.
-
 
 ### 2026-11-21: new pit outlines and a slightly richer palette
 
