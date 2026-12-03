@@ -14,7 +14,7 @@ Updated 2026-11-30. See `README.md` for features and `AGENTS.md` for the working
 
 ## Checks
 
-`npm run verify` passes (287 unit tests in 34 files; typecheck, lint and format check clean) on 2026-11-30. The full `npm run test:e2e` has not been re-run in this checkout since the site grew to 2,560 m; upstream's CI reported its browser suite green after the last design merge, and the checks quoted inside `AGENTS.md` are the ones those runs recorded. The 2026-10-29 four-width sweep predates the larger site and the page rebuilds and should not be quoted as current.
+`npm run verify` passes (287 unit tests in 34 files; typecheck, lint and format check clean) on 2026-12-03, and the full `npm run test:e2e` was re-run on that tree for the first time since the site grew to 2,560 m: 181 of 184 checks with two workers. All three failures were readiness timeouts under parallel browsers (`apron` at 390 px, `terrain-resolution`, `map-width`); the same files run 11 of 11 at one worker, which is what CI uses. The `AGENTS.md` entry of 2026-12-03 records the 60 s budgets that had made CI red since 2026-11-27 and the levels they were raised to. The 2026-10-29 four-width sweep predates the larger site and the page rebuilds and should not be quoted as current.
 
 ## Next
 
