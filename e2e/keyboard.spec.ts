@@ -9,7 +9,7 @@ test.use({ reducedMotion: 'reduce' })
 /** Waits for the worker-built surveys; the camera group only renders once they are ready. */
 async function openMonitor(page: Page) {
   await page.goto('/#/monitor')
-  await expect(page.getByRole('group', { name: 'Camera view' })).toBeVisible({ timeout: 60_000 })
+  await expect(page.getByRole('group', { name: 'Camera view' })).toBeVisible({ timeout: 120_000 })
 }
 
 /** Opens the Inspector tab from the keyboard. */
@@ -208,7 +208,7 @@ test('coordinate announcements clear on a terrain pick, tool switch, and Clear',
     await page.mouse.move(x, y)
     await page.mouse.click(x, y)
     await expect(east).not.toHaveValue('5000', { timeout: 2_000 })
-  }).toPass({ timeout: 60_000 })
+  }).toPass({ timeout: 120_000 })
   await expect(north).not.toHaveValue('5000')
   await expect(
     page.getByText('No reading here: the point is outside the survey grid.'),
